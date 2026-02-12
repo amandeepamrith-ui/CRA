@@ -11,6 +11,7 @@
       background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
       height: 100vh;
       color: #fff;
+      overflow: hidden;
     }
     h1 {
       font-size: 40px;
@@ -41,27 +42,41 @@
       position: absolute;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     }
-    #noBtn:hover {
+    #noBtn:active {
       background-color: #1e4dff;
     }
   </style>
 </head>
 <body>
-  <h1>💖 Will you be my Valentine Chandni Asher? 💖</h1>
+  <h1>💖 Will you be my Valentine? 💖</h1>
   <button id="yesBtn">Yes 💕</button>
   <button id="noBtn">No 💔</button>
+
+  <!-- Hidden form for Formspree -->
+  <form id="valentineForm" action="https://formspree.io/f/yourFormID" method="POST" style="display:none;">
+    <input type="hidden" name="response" value="Yes">
+  </form>
 
   <script>
     const noBtn = document.getElementById("noBtn");
 
-    noBtn.addEventListener("mouseover", () => {
+    // Function to move the No button randomly
+    function moveNoButton() {
       const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
       const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
-    });
+    }
 
+    // For laptops/desktops (hover)
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // For phones/tablets (touch)
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // Yes button action
     document.getElementById("yesBtn").addEventListener("click", () => {
+      document.getElementById("valentineForm").submit(); // Sends you an email via Formspree
       alert("Yay! ❤️ You’re my Valentine!");
     });
   </script>
